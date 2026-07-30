@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  /* --- Archival survey-map palette ---------------------------------- */
+  --color-paper: #ede6d6; /* aged paper base */
+  --color-paper-deep: #e2d9c4; /* slightly deeper paper, for panels-on-panels */
+  --color-ink: #3a3530; /* primary text, near-black warm ink */
+  --color-ink-faint: #a89f8a; /* hairlines, secondary text, dividers */
+  --color-sienna: #8b4226; /* sparse accent: selection, active states */
+  --color-survey-green: #5c6b57; /* tag chips, period markers */
+  --color-deep-ink: #1f1c19; /* admin panel base, deliberately distinct from public site */
+  --color-deep-ink-panel: #2a261f;
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-paper-deep: var(--color-paper-deep);
+  --color-ink: var(--color-ink);
+  --color-ink-faint: var(--color-ink-faint);
+  --color-sienna: var(--color-sienna);
+  --color-survey-green: var(--color-survey-green);
+  --color-deep-ink: var(--color-deep-ink);
+  --color-deep-ink-panel: var(--color-deep-ink-panel);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+/* Subtle paper grain — a faint repeating noise texture rather than a flat
+   fill, so panels read as "paper" rather than "a beige rectangle". Kept
+   extremely low-opacity; this is restraint, not decoration. */
+.paper-texture {
+  background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(58, 53, 48, 0.04) 1px,
+      transparent 0
+    );
+  background-size: 3px 3px;
+}
+
+/* Leaflet base overrides so the map chrome doesn't fight the archival look */
+.leaflet-container {
+  background: var(--color-paper);
+  font-family: var(--font-body);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Custom scrollbar for the sidebar — thin, muted, archival rather than the
+   default OS scrollbar which breaks the illusion. */
+.archival-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-faint) transparent;
+}
+
+.archival-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.archival-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--color-ink-faint);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Minimal prose styling for the admin-authored About page markdown.
+   Deliberately lightweight — no typography plugin needed for this scope. */
+.prose-archival h1,
+.prose-archival h2,
+.prose-archival h3 {
+  font-family: var(--font-display);
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+.prose-archival h1 { font-size: 1.5rem; }
+.prose-archival h2 { font-size: 1.25rem; }
+.prose-archival h3 { font-size: 1.1rem; }
+.prose-archival p { margin-bottom: 1em; line-height: 1.7; }
+.prose-archival ul,
+.prose-archival ol { margin-bottom: 1em; padding-left: 1.5em; }
+.prose-archival li { margin-bottom: 0.4em; }
+.prose-archival a { color: var(--color-sienna); text-decoration: underline; }
+.prose-archival blockquote {
+  border-left: 2px solid var(--color-ink-faint);
+  padding-left: 1em;
+  margin: 1em 0;
+  color: var(--color-ink-faint);
+}
+.prose-archival code {
+  font-family: var(--font-mono);
+  background: var(--color-paper-deep);
+  padding: 0.15em 0.4em;
+  border-radius: 2px;
+  font-size: 0.9em;
+}
