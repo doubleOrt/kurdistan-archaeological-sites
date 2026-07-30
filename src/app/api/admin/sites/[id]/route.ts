@@ -101,8 +101,11 @@ export const PUT = requireAdmin(
 
         let tagRow = (await db.select().from(tags).where(eq(tags.slug, slug)))[0];
         if (!tagRow) {
-          const result = await db.insert(tags).values({ label, slug });
-          tagRow = { id: Number(result.lastInsertRowid), label, slug };
+          const result = await db
+            .insert(tags)
+            .values({ label, slug })
+            .returning({ id: tags.id });
+          tagRow = { id: result[0].id, label, slug };
         }
 
         await db
@@ -133,7 +136,7 @@ export const DELETE = requireAdmin(
     const imageRows = await db.select().from(images).where(eq(images.siteId, id));
     if (imageRows.length > 0) {
       try {
-        deleteSiteUploadDir(id);
+        await deleteSiteUploadDir(id);
       } catch (err) {
         console.error(`Failed to delete upload dir for site ${id}:`, err);
       }

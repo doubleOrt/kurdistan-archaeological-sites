@@ -45,3 +45,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+kurdistan-sites-app_accessKeys.csv
+to-do.md

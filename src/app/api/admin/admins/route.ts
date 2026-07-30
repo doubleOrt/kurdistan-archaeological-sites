@@ -45,11 +45,14 @@ export const POST = requireAdmin(async (_admin, req: NextRequest) => {
   }
 
   const passwordHash = await hashPassword(password);
-  const result = await db.insert(admins).values({
-    username,
-    passwordHash,
-    createdAt: new Date(),
-  });
+  const result = await db
+    .insert(admins)
+    .values({
+      username,
+      passwordHash,
+      createdAt: new Date(),
+    })
+    .returning({ id: admins.id });
 
-  return NextResponse.json({ id: Number(result.lastInsertRowid), username }, { status: 201 });
+  return NextResponse.json({ id: result[0].id, username }, { status: 201 });
 });

@@ -33,7 +33,7 @@ export const PATCH = requireAdmin(
       .set({ isRead: parsed.data.isRead })
       .where(eq(contactMessages.id, id));
 
-    if (result.changes === 0) {
+    if (result.rowCount === 0) {
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
 
@@ -48,7 +48,7 @@ export const DELETE = requireAdmin(
     if (id === null) return NextResponse.json({ error: "Invalid id" }, { status: 400 });
 
     const result = await db.delete(contactMessages).where(eq(contactMessages.id, id));
-    if (result.changes === 0) {
+    if (result.rowCount === 0) {
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
 

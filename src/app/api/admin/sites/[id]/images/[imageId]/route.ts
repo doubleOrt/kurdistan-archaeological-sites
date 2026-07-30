@@ -45,7 +45,7 @@ export const PATCH = requireAdmin(
       .set(parsed.data)
       .where(and(eq(images.id, ids.imageId), eq(images.siteId, ids.siteId)));
 
-    if (result.changes === 0) {
+    if (result.rowCount === 0) {
       return NextResponse.json({ error: "Image not found" }, { status: 404 });
     }
 
@@ -74,7 +74,7 @@ export const DELETE = requireAdmin(
     await db.delete(images).where(eq(images.id, ids.imageId));
 
     try {
-      deleteImageFile(ids.siteId, imageRow.filename);
+      await deleteImageFile(ids.siteId, imageRow.filename);
     } catch (err) {
       console.error(`Failed to delete image file ${imageRow.filename}:`, err);
     }

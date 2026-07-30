@@ -64,17 +64,20 @@ export const POST = requireAdmin(
         continue; // skip files sharp can't decode rather than failing the batch
       }
 
-      const result = await db.insert(images).values({
-        siteId: id,
-        filename: processed.filename,
-        originalFilename: file.name,
-        caption: "",
-        sortOrder: nextSortOrder,
-        createdAt: new Date(),
-      });
+      const result = await db
+        .insert(images)
+        .values({
+          siteId: id,
+          filename: processed.filename,
+          originalFilename: file.name,
+          caption: "",
+          sortOrder: nextSortOrder,
+          createdAt: new Date(),
+        })
+        .returning({ id: images.id });
 
       created.push({
-        id: Number(result.lastInsertRowid),
+        id: result[0].id,
         filename: processed.filename,
         sortOrder: nextSortOrder,
       });

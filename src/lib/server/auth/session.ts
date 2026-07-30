@@ -89,10 +89,13 @@ export async function findAdminByUsername(username: string) {
 
 export async function createAdmin(username: string, plainPassword: string) {
   const passwordHash = await hashPassword(plainPassword);
-  const result = await db.insert(admins).values({
-    username,
-    passwordHash,
-    createdAt: new Date(),
-  });
-  return result.lastInsertRowid;
+  const result = await db
+    .insert(admins)
+    .values({
+      username,
+      passwordHash,
+      createdAt: new Date(),
+    })
+    .returning({ id: admins.id });
+  return result[0].id;
 }

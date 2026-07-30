@@ -54,19 +54,22 @@ export const POST = requireAdmin(async (_admin, req: NextRequest) => {
   const data = parsed.data;
   const now = new Date();
 
-  const result = await db.insert(sites).values({
-    primaryName: data.primaryName,
-    latitude: data.latitude,
-    longitude: data.longitude,
-    description: data.description,
-    ageEstYearStart: data.ageEstYearStart ?? null,
-    ageEstYearEnd: data.ageEstYearEnd ?? null,
-    ageEstLabel: data.ageEstLabel,
-    createdAt: now,
-    updatedAt: now,
-  });
+  const result = await db
+    .insert(sites)
+    .values({
+      primaryName: data.primaryName,
+      latitude: data.latitude,
+      longitude: data.longitude,
+      description: data.description,
+      ageEstYearStart: data.ageEstYearStart ?? null,
+      ageEstYearEnd: data.ageEstYearEnd ?? null,
+      ageEstLabel: data.ageEstLabel,
+      createdAt: now,
+      updatedAt: now,
+    })
+    .returning({ id: sites.id });
 
-  const siteId = Number(result.lastInsertRowid);
+  const siteId = result[0].id;
 
   await db.insert(siteNames).values({
     siteId,
