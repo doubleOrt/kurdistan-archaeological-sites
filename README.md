@@ -1,7 +1,6 @@
 # Sites of Kurdistan
 
-An interactive map of archaeological sites across Kurdistan, with an admin
-panel for managing site data, images, tags, and content.
+An interactive map of archaeological sites across Kurdistan.
 
 ## Stack
 
@@ -122,14 +121,14 @@ uploads/sites/<id>/             — uploaded site images (gitignored)
   category column. A site can be `cave` + `rock-relief` simultaneously.
   Manage these under Admin → Tags — renaming a tag to match an existing
   one **merges** them (every site keeps its tag, the duplicate disappears).
-- **Age estimates**: stored as a year *range*
+- **Age estimates**: stored as a year _range_
   (`age_est_year_start`/`age_est_year_end`, negative = BCE, positive = CE),
   not a single point — because most sites here are long-occupied tells and
   citadels, not single-event constructions. `age_est_label` is the
   free-text human-readable version shown in the UI ("c. 6000 BCE",
   "Sassanid period"); it's display-only and never used for filtering.
   Period filtering works by checking whether a site's year range
-  *overlaps* a period's year range — so a site spanning many periods shows
+  _overlaps_ a period's year range — so a site spanning many periods shows
   up under all of them.
 - **Periods**: a fixed reference table (`periods`), seeded once by
   `seed-periods.mjs`. Edit the list directly in that script and re-run it
