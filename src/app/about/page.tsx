@@ -7,6 +7,8 @@ import { eq } from "drizzle-orm";
 import ContactForm from "@/components/about/contact-form";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "About & Contact — Sites of Kurdistan",
 };
